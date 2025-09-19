@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <!-- Lambda optimizations -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Updated to .NET 8 compatible versions -->
+    <PackageReference Include="Amazon.Lambda.APIGatewayEvents" Version="2.7.1" />
+    <PackageReference Include="Amazon.Lambda.AspNetCoreServer" Version="9.2.0" />
+    <PackageReference Include="Amazon.Lambda.Core" Version="2.7.0" />
+    <PackageReference Include="Amazon.Lambda.Logging.AspNetCore" Version="4.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.8" />
+    <PackageReference Include="Microsoft.SemanticKernel.Connectors.Amazon" Version="1.64.0-alpha" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.7.3" />
+    
+    <!-- AWS Lambda packages - updated to latest compatible versions -->
+    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="1.6.0" />
+    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.4.4" />
+    
+    <!-- Updated Powertools to latest versions -->
+    <PackageReference Include="AWS.Lambda.Powertools.Logging" Version="1.6.0" />
+    <PackageReference Include="AWS.Lambda.Powertools.Metrics" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LegislativeReporter.Common\LegislativeReporter.Common.csproj" />
+    <ProjectReference Include="..\LegislativeReporter.ContentAggregator\LegislativeReporter.ContentAggregator.csproj" />
+    <ProjectReference Include="..\LegislativeReporter.ContentAnalysis\LegislativeReporter.ContentAnalysis.csproj" />
+    <ProjectReference Include="..\LegislativeReporter.Infrastructure\LegislativeReporter.Infrastructure.csproj" />
+    <ProjectReference Include="..\LegislativeReporter.ReportGeneration\LegislativeReporter.ReportGeneration.csproj" />
+  </ItemGroup>
+
+  <!-- Lambda-specific build targets -->
+  <Target Name="PrepareForLambdaDeployment" BeforeTargets="Build">
+    <Message Text="Preparing for Lambda deployment..." Importance="high" />
+  </Target>
+
+</Project>

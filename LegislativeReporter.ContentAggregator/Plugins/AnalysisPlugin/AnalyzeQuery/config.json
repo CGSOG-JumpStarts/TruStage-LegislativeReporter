@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Analyzes a legislative research query to identify key components and determine the next step.",
+  "completion": {
+    "max_tokens": 8000,
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "input_variables": [
+    {
+      "name": "input",
+      "description": "The legislative research query (e.g., bill ID or URL).",
+      "required": true
+    }
+  ]
+}

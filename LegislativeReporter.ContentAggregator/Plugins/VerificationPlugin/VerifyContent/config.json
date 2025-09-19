@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Analyzes the text content of a search result to verify if it matches a specific legislative bill.",
+  "completion": {
+    "max_tokens": 8000,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "input_variables": [
+    {
+      "name": "jurisdiction",
+      "description": "The state or jurisdiction of the bill (e.g., 'Oregon').",
+      "required": true
+    },
+    {
+      "name": "bill_id",
+      "description": "The identifier of the bill (e.g., 'HB3370').",
+      "required": true
+    },
+    {
+      "name": "content",
+      "description": "The text content retrieved from the search result page.",
+      "required": true
+    },
+    { "name": "today",
+      "description": "The current date in MM-DD-YYYY format ",
+      "required": true}
+  ]
+}

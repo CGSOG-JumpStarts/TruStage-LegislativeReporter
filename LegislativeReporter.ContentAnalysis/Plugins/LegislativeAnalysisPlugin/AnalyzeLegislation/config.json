@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Analyzes legislative content to produce comprehensive, structured analysis including summary, digest, section analysis, and metadata extraction.",
+  "completion": {
+    "max_tokens_to_sample": 8192,
+    "temperature": 0.1
+  },
+  "input_variables": [
+    {
+      "name": "currentDate",
+      "description": "The current date for the analysis.",
+      "required": true
+    },
+    {
+      "name": "context",
+      "description": "The legislative document content to analyze.",
+      "required": true
+    }
+  ]
+}

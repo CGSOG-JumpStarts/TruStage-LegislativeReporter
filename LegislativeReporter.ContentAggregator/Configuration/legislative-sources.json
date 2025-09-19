@@ -1,0 +1,1639 @@
+{
+  "jurisdictions": {
+    "federal": {
+      "displayName": "Federal (United States)",
+      "type": "federal",
+      "abbreviation": "US",
+      "detectionPatterns": [
+        "congress",
+        "federal", 
+        "house of representatives",
+        "senate",
+        "\\bhr\\b",
+        "\\bsr\\b"
+      ],
+      "sources": [
+        {
+          "name": "Congress.gov",
+          "baseUrl": "https://www.congress.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.congress.gov/bill/119th-congress/{billType}bill/{billNumber}",
+            "search": "https://www.congress.gov/search?q=%7B%22source%22:%5B%22legislation%22%5D,%22search%22:%22{query}%22%7D",
+            "text": "https://www.congress.gov/bill/119th-congress/{billType}bill/{billNumber}/text"
+          },
+          "metadata": {
+            "congress": "119th",
+            "session": "2025"
+          }
+        },
+        {
+          "name": "GovInfo",
+          "baseUrl": "https://www.govinfo.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "search": "https://www.govinfo.gov/search/congressional-bill/{billType}{billNumber}",
+            "bill": "https://www.govinfo.gov/app/details/BILLS-119{billType}{billNumber}ih"
+          },
+          "metadata": {
+            "congress": "119th"
+          }
+        }
+      ]
+    },
+    "alabama": {
+      "displayName": "Alabama",
+      "type": "state",
+      "abbreviation": "AL",
+      "detectionPatterns": ["alabama", "\\bal\\b"],
+      "sources": [
+        {
+          "name": "Alabama Legislative Information System Online (ALISON)",
+          "baseUrl": "https://alison.legislature.state.al.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://alison.legislature.state.al.us/ALISON/ALISON/BillStatus/BillStatusDetails.aspx?BILL={billType}{billNumber}&TYPE=1&YEAR=2025&SESSION=1105",
+            "text": "https://alison.legislature.state.al.us/ALISON/SearchableInstruments/2025RS/PrintFiles/{billType}{billNumber}-int.pdf",
+            "overview": "https://alison.legislature.state.al.us/ALISON/ALISON/BillStatus/BillStatusDetails.aspx?BILL={billType}{billNumber}&TYPE=1&YEAR=2025&SESSION=1105",
+            "search": "https://alison.legislature.state.al.us/bill-search?q=text%3D{query}&year=2025&type=1"
+          },
+          "metadata": {
+            "session": "1105",
+            "sessionYear": "2025"
+          }
+        },
+        {
+          "name": "Alabama Legislature",
+          "baseUrl": "https://www.legislature.state.al.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "search": "https://www.legislature.state.al.us/search?query={query}",
+            "bills": "https://www.legislature.state.al.us/house-leaders-members?tab=1"
+          },
+          "metadata": {}
+        },
+        {
+          "name": "Alabama Secretary of State - Legislative Acts",
+          "baseUrl": "https://www.sos.alabama.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 3,
+          "urlPatterns": {
+            "acts": "https://www.sos.alabama.gov/government-records/legislative-acts",
+            "search": "https://www.sos.alabama.gov/government-records/legislative-acts?search={query}"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "alaska": {
+      "displayName": "Alaska",
+      "type": "state",
+      "abbreviation": "AK",
+      "detectionPatterns": ["alaska", "\\bak\\b"],
+      "sources": [
+        {
+          "name": "Alaska State Legislature BASIS",
+          "baseUrl": "https://www.akleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.akleg.gov/basis/Bill/Detail/34?Root={billType}%20%20%20{billNumber}",
+            "search": "https://www.akleg.gov/basis/Search?search={query}",
+            "overview": "https://www.akleg.gov/basis/Bill/Detail/34?Root={billType}%20%20%20{billNumber}",
+            "urlBuilder": {
+              "prompt": "Create the URL for the Alaska bill's detail page. The path should be '/basis/Bill/Detail/{legislature}?Root={billType}%20%20%20{billNumber}' where legislature is from metadata (e.g., '34'), billType is the bill type (HB, SB), and billNumber is the bill number. Note the URL encoding: %20%20%20 represents three spaces between bill type and number. Return candidate URLs with variations like different legislature numbers (34, 33) in case of session uncertainty. This is an example of a valid URL for the 34th legislature: https://www.akleg.gov/basis/Bill/Detail/34?Root=HB%20%20%208",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "legislature": "34",
+            "sessionYear": "2025-26"
+          }
+        },
+        {
+          "name": "Alaska Bill Tracking Management Facility (BTMF)",
+          "baseUrl": "https://www.akleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "tracking": "https://www.akleg.gov/basis/btmf_login.asp",
+            "alerts": "https://www.akleg.gov/basis/btmf_login.asp"
+          },
+          "metadata": {}
+        },
+        {
+          "name": "Alaska State Legislature",
+          "baseUrl": "https://akleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 3,
+          "urlPatterns": {
+            "home": "https://akleg.gov",
+            "bills": "https://www.akleg.gov/basis/Home/BillsandLaws",
+            "search": "https://www.akleg.gov/basis/Search?search={query}"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "arizona": {
+      "displayName": "Arizona",
+      "type": "state",
+      "abbreviation": "AZ",
+      "detectionPatterns": ["arizona", "\\baz\\b"],
+      "sources": [
+        {
+          "name": "Arizona State Legislature",
+          "baseUrl": "https://www.azleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.azleg.gov/billstatus/BillOverview/{billType}{billNumber}",
+            "text": "https://apps.azleg.gov/api/Doc/?billStatusId={billType}{billNumber}&billVersion=Introduced&format=pdf",
+            "overview": "https://www.azleg.gov/billstatus/BillOverview/{billType}{billNumber}",
+            "search": "https://www.azleg.gov/bills/",
+            "bills": "https://www.azleg.gov/bills/"
+          },
+          "metadata": {
+            "apiBase": "https://apps.azleg.gov/api/",
+            "session": "57th-1st-regular"
+          }
+        },
+        {
+          "name": "Arizona Bill Tracking",
+          "baseUrl": "https://www.azleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "tracking": "https://www.azleg.gov/redirectbilltracking/",
+            "rts": "https://www.azleg.gov/RequestToSpeak/",
+            "agendas": "https://apps.azleg.gov/BillStatus/AgendaSearch"
+          },
+          "metadata": {}
+        },
+        {
+          "name": "Arizona Legislature API",
+          "baseUrl": "https://apps.azleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 3,
+          "urlPatterns": {
+            "api_bill": "https://apps.azleg.gov/api/BillStatus/?billStatusId={billType}{billNumber}",
+            "api_text": "https://apps.azleg.gov/api/Doc/?billStatusId={billType}{billNumber}&billVersion=Introduced",
+            "api_search": "https://apps.azleg.gov/api/Search/BillText",
+            "api_documents": "https://apps.azleg.gov/api/BillStatus/Documents/?billStatusId={billType}{billNumber}"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "arkansas": {
+      "displayName": "Arkansas",
+      "type": "state",
+      "abbreviation": "AR",
+      "detectionPatterns": ["arkansas", "\\bar\\b"],
+      "sources": [
+        {
+          "name": "Arkansas State Legislature",
+          "baseUrl": "https://www.arkleg.state.ar.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.arkleg.state.ar.us/Bills/Detail?id={billType}{billNumber}&ddBienniumSession=2025%2F2025R",
+            "text": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2025R%2FPublic%2F{billType}{billNumber}.pdf",
+            "overview": "https://www.arkleg.state.ar.us/Bills/Detail?id={billType}{billNumber}&ddBienniumSession=2025%2F2025R",
+            "search": "https://www.arkleg.state.ar.us/Bills/Search?ddBienniumSession=2025%2F2025R",
+            "bills": "https://www.arkleg.state.ar.us/Bills/Search?ddBienniumSession=2025%2F2025R",
+            "urlBuilder": {
+              "prompt": "Create the URL for the Arkansas bill's detail page. The path should be '/Bills/Detail?id={billType}{billNumber}&ddBienniumSession={biennium}' where biennium is from metadata (e.g., '2025%2F2025R'), billType is the bill type (HB, SB, HR), and billNumber is the bill number. Return candidate URLs with variations like different session formats (2025%2F2025R, 2025%2F2025F, 2025%2F2025S1, 2025%2F2025S2) in case of session uncertainty. This is an example of a valid URL for the 2025 regular session: https://arkleg.state.ar.us/Bills/Detail?id=SB20&ddBienniumSession=2025%2F2025R",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "session": "2025R",
+            "biennium": "2025%2F2025R"
+          }
+        },
+        {
+          "name": "Arkansas Acts",
+          "baseUrl": "https://www.arkleg.state.ar.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "acts": "https://www.arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F",
+            "act": "https://www.arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file={billNumber}.pdf&ddBienniumSession=2025%2F2025R"
+          },
+          "metadata": {}
+        },
+        {
+          "name": "Arkansas General Assembly",
+          "baseUrl": "https://www.arkleg.state.ar.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 3,
+          "urlPatterns": {
+            "home": "https://www.arkleg.state.ar.us/",
+            "bills": "https://www.arkleg.state.ar.us/Bills/Search?ddBienniumSession=2025%2F2025R"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "california": {
+      "displayName": "California",
+      "type": "state", 
+      "abbreviation": "CA",
+      "detectionPatterns": [
+        "california",
+        "\\bca\\b"
+      ],
+      "sources": [
+        {
+          "name": "California Legislative Information",
+          "baseUrl": "https://leginfo.legislature.ca.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520240{billType}{billNumber}",
+            "search": "https://leginfo.legislature.ca.gov/faces/billSearchClient.xhtml?keyword={fullBill}",
+            "overview": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520240{billType}{billNumber}",
+            "urlBuilder": {
+              "prompt": "Create the URL for the California bill's overview page. The path should be '/faces/billTextClient.xhtml?bill_id={sessionCode}{billType}{billNumber}' where sessionCode is from metadata (e.g., '202520260'), billType is the bill type (AB, SB), and billNumber is the bill number. Return candidate URLs with variations like different session codes (202520260, 202320240) in case of session year uncertainty. This is an example of a valid url for the 2025-2026 session: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1355",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "session": "2025-2026",
+            "sessionCode": "202520240"
+          }
+        }
+      ]
+    },
+    "colorado": {
+      "displayName": "Colorado",
+      "type": "state",
+      "abbreviation": "CO",
+      "detectionPatterns": ["colorado", "\\bco\\b"],
+      "sources": [
+        {
+          "name": "Colorado General Assembly",
+          "baseUrl": "https://leg.colorado.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://leg.colorado.gov/bills/{billType}25-{billNumber}",
+            "text": "https://leg.colorado.gov/sites/default/files/documents/2025/bills/2025_{billNumber}_introduced.pdf",
+            "overview": "https://leg.colorado.gov/bills/{billType}25-{billNumber}",
+            "search": "https://leg.colorado.gov/bill-search?field_sessions=106341",
+            "bills": "https://leg.colorado.gov/bill-search",
+            "urlBuilder": {
+              "prompt": "Create the URL for the Colorado bill's page. The path should be '/bills/{billType}{session}-{billNumber}' where session is from metadata (e.g., '25' for regular session, '25b' for extraordinary session), billType is the bill type (hb, sb) in lowercase, and billNumber is the bill number with leading zeros removed. Return candidate URLs with variations like different session types (25, 25b, 25a) in case of session uncertainty. This is an example of a valid URL for the 2025 regular session: https://leg.colorado.gov/bills/hb25-1306",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "session": "25",
+            "sessionYear": "2025",
+            "sessionId": "106341"
+          }
+        },
+        {
+          "name": "Colorado Capitol Watch",
+          "baseUrl": "https://app.coloradocapitolwatch.com",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "bills": "https://app.coloradocapitolwatch.com/bills/",
+            "tracking": "https://app.coloradocapitolwatch.com/bills/"
+          },
+          "metadata": {}
+        },
+        {
+          "name": "Colorado Legislative Documents",
+          "baseUrl": "https://leg.colorado.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 3,
+          "urlPatterns": {
+            "fiscal": "https://leg.colorado.gov/sites/default/files/documents/2025B/bills/fn/2025b_{billType}25b-{billNumber}_00.pdf",
+            "amendments": "https://leg.colorado.gov/sites/default/files/2025b_{billNumber}_{committee}_001.pdf",
+            "documents": "https://leg.colorado.gov/sites/default/files/documents/2025B/bills/"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "connecticut": {
+      "displayName": "Connecticut",
+      "type": "state",
+      "abbreviation": "CT",
+      "detectionPatterns": ["connecticut", "\\bct\\b"],
+      "sources": [
+        {
+          "name": "Connecticut General Assembly",
+          "baseUrl": "https://www.cga.ct.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num={billType}{billNumber}&which_year=2025",
+            "text": "https://www.cga.ct.gov/2025/TOB/{chamber}/PDF/2025{billType}-{billNumber}-R00-{chamber}.PDF",
+            "overview": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num={billType}{billNumber}&which_year=2025",
+            "search": "https://www.cga.ct.gov/",
+            "bills": "https://www.cga.ct.gov/asp/menu/BillStatus.asp",
+            "urlBuilder": {
+              "prompt": "Create the URL for the Connecticut bill's status page. The path should be '/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num={billType}{paddedNumber}&which_year={year}' where year is from metadata (e.g., '2025'), billType is the bill type (SB, HB), and paddedNumber is the bill number zero-padded to 5 digits (e.g., '01247' for bill 1247, '07288' for bill 7288). Return candidate URLs with variations like different years (2025, 2024) in case of session uncertainty. This is an example of a valid URL for the 2025 session: https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB01247&which_year=2025",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        },
+        {
+          "name": "Connecticut Bill Tracking",
+          "baseUrl": "https://www.cga.ct.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "tracking": "https://www.cga.ct.gov/asp/Content/faqs.pdf",
+            "status": "https://www.cga.ct.gov/asp/CGABillStatus/cgabillstatus.asp"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "delaware": {
+      "displayName": "Delaware",
+      "type": "state",
+      "abbreviation": "DE",
+      "detectionPatterns": ["delaware", "\\bde\\b"],
+      "sources": [
+        {
+          "name": "Delaware General Assembly",
+          "baseUrl": "https://legis.delaware.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://legis.delaware.gov/BillDetail?DisplayCode={fullBill}",
+            "search": "https://legis.delaware.gov/BillSearch/Search?Session=153&Keywords={query}",
+            "overview": "https://legis.delaware.gov/BillDetail?DisplayCode={fullBill}",
+            "bills": "https://legis.delaware.gov/HowToSearch/BillSearch"
+          },
+          "metadata": {
+            "session": "153",
+            "sessionName": "153rd General Assembly (2025-2026)"
+          }
+        },
+        {
+          "name": "Delaware Legislative Information",
+          "baseUrl": "https://legis.delaware.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "home": "https://legis.delaware.gov",
+            "bills": "https://legis.delaware.gov/BillSearch/Search?Session=153"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "florida": {
+      "displayName": "Florida",
+      "type": "state",
+      "abbreviation": "FL",
+      "detectionPatterns": ["florida", "\\bfl\\b"],
+      "sources": [
+        {
+          "name": "Florida Legislature",
+          "baseUrl": "https://www.flsenate.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.flsenate.gov/Session/Bill/2025/{billNumber}",
+            "text": "https://www.flsenate.gov/Session/Bill/2025/{billNumber}/BillText/Filed/PDF",
+            "overview": "https://www.flsenate.gov/Session/Bill/2025/{billNumber}/ByCategory"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "georgia": {
+      "displayName": "Georgia",
+      "type": "state",
+      "abbreviation": "GA",
+      "detectionPatterns": ["georgia", "\\bga\\b"],
+      "sources": [
+        {
+          "name": "Georgia General Assembly",
+          "baseUrl": "https://www.legis.ga.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legis.ga.gov/Legislation/en-US/display/2025{fullBill}",
+            "text": "https://www.legis.ga.gov/Legislation/2025/{fullBill}.pdf",
+            "overview": "https://www.legis.ga.gov/Legislation/en-US/display/2025{fullBill}",
+            "search": "https://www.legis.ga.gov/Legislation/en-US/BillSearch.aspx?Session=2025&BillNumber={billNumber}",
+            "bills": "https://www.legis.ga.gov/Legislation/en-US/BillSearch.aspx"
+          },
+          "metadata": {
+            "session": "2025",
+            "sessionYear": "2025"
+          }
+        },
+        {
+          "name": "Georgia Signed Legislation",
+          "baseUrl": "https://www.legis.ga.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "signed": "https://www.legis.ga.gov/Legislation/en-US/SignedByGov.aspx",
+            "home": "https://www.legis.ga.gov"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "hawaii": {
+      "displayName": "Hawaii",
+      "type": "state",
+      "abbreviation": "HI",
+      "detectionPatterns": ["hawaii", "\\bhi\\b"],
+      "sources": [
+        {
+          "name": "Hawaii State Legislature",
+          "baseUrl": "https://www.capitol.hawaii.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.capitol.hawaii.gov/measure_indiv.aspx?billtype={billType}&billnumber={billNumber}&year=2025",
+            "text": "https://www.capitol.hawaii.gov/session2025/bills/{billType}{billNumber}_.PDF",
+            "overview": "https://www.capitol.hawaii.gov/measure_indiv.aspx?billtype={billType}&billnumber={billNumber}&year=2025",
+            "search": "https://www.capitol.hawaii.gov/session2025/lists/introduced/{billType}_introduced.htm",
+            "bills": "https://hnldoc.ehawaii.gov/hnldoc/browse/bills?year=2025"
+          },
+          "metadata": {
+            "session": "2025",
+            "sessionFolder": "session2025",
+            "year": "2025"
+          }
+        },
+        {
+          "name": "Hawaii Advanced Reports",
+          "baseUrl": "https://data.capitol.hawaii.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "reports": "https://data.capitol.hawaii.gov/advreports/advreport.aspx?year=2025&report=deadline&active=true",
+            "tracking": "https://www.capitol.hawaii.gov/"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "idaho": {
+      "displayName": "Idaho",
+      "type": "state",
+      "abbreviation": "ID",
+      "detectionPatterns": ["idaho", "\\bid\\b"],
+      "sources": [
+        {
+          "name": "Idaho State Legislature",
+          "baseUrl": "https://legislature.idaho.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://legislature.idaho.gov/sessioninfo/2025/legislation/{fullBill}/",
+            "text": "https://legislature.idaho.gov/sessioninfo/2025/legislation/{fullBill}/",
+            "overview": "https://legislature.idaho.gov/sessioninfo/2025/legislation/{fullBill}/",
+            "search": "https://legislature.idaho.gov/sessioninfo/2025/legislation/minidata/",
+            "bills": "https://legislature.idaho.gov/sessioninfo/2025/legislation/"
+          },
+          "metadata": {
+            "session": "2025",
+            "sessionYear": "2025",
+            "sessionInfo": "2025"
+          }
+        },
+        {
+          "name": "Idaho Legislation by Subject",
+          "baseUrl": "https://legislature.idaho.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "subjects": "https://legislature.idaho.gov/sessioninfo/2025/legislation/",
+            "enacted": "https://legislature.idaho.gov/sessioninfo/2025/legislation/"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "illinois": {
+      "displayName": "Illinois",
+      "type": "state",
+      "abbreviation": "IL",
+      "detectionPatterns": ["illinois", "\\bil\\b"],
+      "sources": [
+        {
+          "name": "Illinois General Assembly",
+          "baseUrl": "https://www.ilga.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.ilga.gov/legislation/BillStatus.asp?DocNum={billNumber}&GAID=17&DocTypeID={billType}&LegId=144961&SessionID=102",
+            "text": "https://www.ilga.gov/legislation/fulltext.asp?DocName=&DocNum={billNumber}&GAID=17&DocTypeID={billType}&LegID=144961&SessionID=102&GA=102",
+            "overview": "https://www.ilga.gov/legislation/BillStatus.asp?DocNum={billNumber}&GAID=17&DocTypeID={billType}&LegId=144961&SessionID=102",
+            "direct": "https://www.ilga.gov/documents/legislation/{sessionID}/{billType}/PDF/{sessionID}{billNumber}lv.pdf"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "indiana": {
+      "displayName": "Indiana",
+      "type": "state",
+      "abbreviation": "IN",
+      "detectionPatterns": ["indiana", "\\bin\\b"],
+      "sources": [
+        {
+          "name": "Indiana General Assembly",
+          "baseUrl": "https://iga.in.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://iga.in.gov/legislative/2025/bills/{chamber}/{billNumber}",
+            "text": "https://iga.in.gov/legislative/2025/bills/{chamber}/{billNumber}",
+            "overview": "https://iga.in.gov/legislative/2025/bills/{chamber}/{billNumber}",
+            "search": "https://iga.in.gov/legislative/2025/bills",
+            "bills": "https://iga.in.gov/legislative/2025/bills"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "iowa": {
+      "displayName": "Iowa",
+      "type": "state",
+      "abbreviation": "IA",
+      "detectionPatterns": ["iowa", "\\bia\\b"],
+      "sources": [
+        {
+          "name": "Iowa Legislature",
+          "baseUrl": "https://www.legis.iowa.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legis.iowa.gov/legislation/BillBook?ga=91&ba={fullBill}",
+            "text": "https://www.legis.iowa.gov/legislation/BillBook?ga=91&ba={fullBill}",
+            "overview": "https://www.legis.iowa.gov/legislation/BillBook?ga=91&ba={fullBill}",
+            "search": "https://www.legis.iowa.gov/legislation/findLegislation?ga=91",
+            "bills": "https://www.legis.iowa.gov/legislation/findLegislation?ga=91"
+          },
+          "metadata": {
+            "generalAssembly": "91",
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "kansas": {
+      "displayName": "Kansas",
+      "type": "state",
+      "abbreviation": "KS",
+      "detectionPatterns": ["kansas", "\\bks\\b"],
+      "sources": [
+        {
+          "name": "Kansas Legislature",
+          "baseUrl": "https://www.kslegislature.org",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.kslegislature.org/li/b2025_26/measures/{fullBill}/",
+            "text": "https://www.kslegislature.org/li/b2025_26/measures/documents/{fullBill}_00_0000.pdf",
+            "overview": "https://www.kslegislature.org/li/b2025_26/measures/{fullBill}/",
+            "search": "https://www.kslegislature.org/li/b2025_26/measures/",
+            "bills": "https://www.kslegislature.org/li/b2025_26/measures/search/"
+          },
+          "metadata": {
+            "session": "2025-2026",
+            "year": "2025"
+          }
+        },
+        {
+          "name": "Kansas Statutes",
+          "baseUrl": "https://www.kslegislature.org",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "statutes": "https://www.kslegislature.org/li_2024/b2025_26/statute/",
+            "session_laws": "https://www.kslegislature.org/li/b2025_26/session_law/"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "kentucky": {
+      "displayName": "Kentucky",
+      "type": "state",
+      "abbreviation": "KY",
+      "detectionPatterns": ["kentucky", "\\bky\\b"],
+      "sources": [
+        {
+          "name": "Kentucky Legislature",
+          "baseUrl": "https://legislature.ky.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://apps.legislature.ky.gov/record/25RS/{fullBill}.html",
+            "text": "https://apps.legislature.ky.gov/record/25RS/{fullBill}.pdf",
+            "overview": "https://apps.legislature.ky.gov/record/25RS/{fullBill}.html",
+            "search": "https://apps.legislature.ky.gov/record/25RS/",
+            "bills": "https://apps.legislature.ky.gov/record/25RS/"
+          },
+          "metadata": {
+            "session": "2025 Regular Session",
+            "year": "2025",
+            "sessionCode": "25RS"
+          }
+        },
+        {
+          "name": "Kentucky Legislative Research Commission",
+          "baseUrl": "https://legislature.ky.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "home": "https://legislature.ky.gov",
+            "bills": "https://legislature.ky.gov/Pages/Bill-Search.aspx"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "louisiana": {
+      "displayName": "Louisiana",
+      "type": "state",
+      "abbreviation": "LA",
+      "detectionPatterns": ["louisiana", "\\bla\\b"],
+      "sources": [
+        {
+          "name": "Louisiana Legislature",
+          "baseUrl": "https://www.legis.la.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legis.la.gov/legis/BillInfo.aspx?i=25{fullBill}",
+            "text": "https://www.legis.la.gov/legis/ViewDocument.aspx?d=25{fullBill}",
+            "overview": "https://www.legis.la.gov/legis/BillInfo.aspx?i=25{fullBill}",
+            "search": "https://www.legis.la.gov/legis/BillSearch.aspx",
+            "bills": "https://www.legis.la.gov/legis/BillSearch.aspx"
+          },
+          "metadata": {
+            "session": "2025 Regular Session",
+            "year": "2025",
+            "sessionCode": "25RS"
+          }
+        },
+        {
+          "name": "Louisiana Acts",
+          "baseUrl": "https://www.legis.la.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "acts": "https://www.legis.la.gov/legis/ActSearch.aspx",
+            "signed": "https://www.legis.la.gov/legis/SignedBills.aspx"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "maine": {
+      "displayName": "Maine",
+      "type": "state",
+      "abbreviation": "ME",
+      "detectionPatterns": ["maine", "\\bme\\b"],
+      "sources": [
+        {
+          "name": "Maine Legislature",
+          "baseUrl": "https://legislature.maine.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://legislature.maine.gov/legis/bills/bills_131st/billtexts/HP{billNumber}.asp",
+            "text": "https://legislature.maine.gov/legis/bills/bills_131st/billdocs/{fullBill}001.asp",
+            "overview": "https://legislature.maine.gov/legis/bills/bills_131st/billtexts/HP{billNumber}.asp",
+            "search": "https://legislature.maine.gov/legis/bills/",
+            "bills": "https://legislature.maine.gov/legis/bills/bills_131st/billtexts/"
+          },
+          "metadata": {
+            "session": "131st Legislature",
+            "year": "2025"
+          }
+        },
+        {
+          "name": "Maine Legislative Information",
+          "baseUrl": "https://legislature.maine.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "home": "https://legislature.maine.gov",
+            "summary": "https://legislature.maine.gov/legis/bills/bills_131st/billsums/{fullBill}sum.asp"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "maryland": {
+      "displayName": "Maryland",
+      "type": "state",
+      "abbreviation": "MD",
+      "detectionPatterns": ["maryland", "\\bmd\\b"],
+      "sources": [
+        {
+          "name": "Maryland Legislature",
+          "baseUrl": "https://mgaleg.maryland.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/{fullBill}?ys=2025RS",
+            "text": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/{fullBill}?ys=2025RS",
+            "overview": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/{fullBill}?ys=2025RS",
+            "search": "https://mgaleg.maryland.gov/mgawebsite/Search/Legislation",
+            "bills": "https://mgaleg.maryland.gov/mgawebsite/Search/Legislation"
+          },
+          "metadata": {
+            "session": "2025 Regular Session",
+            "year": "2025",
+            "sessionCode": "2025RS"
+          }
+        },
+        {
+          "name": "Maryland General Assembly",
+          "baseUrl": "https://mgaleg.maryland.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "home": "https://mgaleg.maryland.gov",
+            "signed": "https://mgaleg.maryland.gov/mgawebsite/Search/SignedLegislation"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "massachusetts": {
+      "displayName": "Massachusetts",
+      "type": "state",
+      "abbreviation": "MA",
+      "detectionPatterns": ["massachusetts", "\\bma\\b"],
+      "sources": [
+        {
+          "name": "Massachusetts Legislature",
+          "baseUrl": "https://malegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://malegislature.gov/BillDetails/{fullBill}?Legislature=194",
+            "text": "https://malegislature.gov/BillDetails/{fullBill}?Legislature=194",
+            "overview": "https://malegislature.gov/BillDetails/{fullBill}?Legislature=194",
+            "search": "https://malegislature.gov/Bills/Search",
+            "bills": "https://malegislature.gov/Bills/Search"
+          },
+          "metadata": {
+            "session": "194th General Court",
+            "year": "2025",
+            "legislature": "194"
+          }
+        },
+        {
+          "name": "Massachusetts Acts and Resolves",
+          "baseUrl": "https://malegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 2,
+          "urlPatterns": {
+            "acts": "https://malegislature.gov/Laws/GeneralLaws",
+            "signed": "https://malegislature.gov/Bills/Search/SignedByGovernor"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "michigan": {
+      "displayName": "Michigan",
+      "type": "state",
+      "abbreviation": "MI",
+      "detectionPatterns": ["michigan", "\\bmi\\b"],
+      "sources": [
+        {
+          "name": "Michigan Legislature",
+          "baseUrl": "https://www.legislature.mi.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=2025-{billType}-{billNumber}",
+            "text": "https://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=2025-{billType}-{billNumber}",
+            "overview": "https://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=2025-{billType}-{billNumber}",
+            "search": "https://www.legislature.mi.gov/mileg.aspx?page=Bills",
+            "bills": "https://www.legislature.mi.gov/mileg.aspx?page=Bills"
+          },
+          "metadata": {
+            "legislature": "103",
+            "years": "2025-2026",
+            "session": "2025-2026"
+          }
+        }
+      ]
+    },
+    "minnesota": {
+      "displayName": "Minnesota",
+      "type": "state",
+      "abbreviation": "MN",
+      "detectionPatterns": ["minnesota", "\\bmn\\b"],
+      "sources": [
+        {
+          "name": "Minnesota Revisor of Statutes (Bills)",
+          "baseUrl": "https://www.revisor.mn.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.revisor.mn.gov/bills/text.php?number={fullBill}&session=ls94&version=0",
+            "text": "https://www.revisor.mn.gov/bills/text.php?number={fullBill}&session=ls94&version=0",
+            "overview": "https://www.revisor.mn.gov/bills/text.php?number={fullBill}&session=ls94&version=0",
+            "search": "https://www.revisor.mn.gov/bills/?ls=94",
+            "bills": "https://www.revisor.mn.gov/bills/?ls=94"
+          },
+          "metadata": {
+            "legislature": "94",
+            "years": "2025-2026",
+            "session": "2025-2026"
+          }
+        }
+      ]
+    },
+    "mississippi": {
+      "displayName": "Mississippi",
+      "type": "state",
+      "abbreviation": "MS",
+      "detectionPatterns": ["mississippi", "\\bms\\b"],
+      "sources": [
+        {
+          "name": "Mississippi Legislature - Bill Status",
+          "baseUrl": "https://billstatus.ls.state.ms.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://billstatus.ls.state.ms.us/2025/pdf/history/{billType}/{billType}{billNumber}.xml",
+            "text": "https://billstatus.ls.state.ms.us/2025/pdf/history/{billType}/{billType}{billNumber}.xml",
+            "overview": "https://billstatus.ls.state.ms.us/2025/pdf/history/{billType}/{billType}{billNumber}.xml",
+            "search": "https://billstatus.ls.state.ms.us/2025/",
+            "bills": "https://billstatus.ls.state.ms.us/2025/"
+          },
+          "metadata": {
+            "session": "2025 Regular Session",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "missouri": {
+      "displayName": "Missouri",
+      "type": "state",
+      "abbreviation": "MO",
+      "detectionPatterns": ["missouri", "\\bmo\\b"],
+      "sources": [
+        {
+          "name": "Missouri House - Bill Pages",
+          "baseUrl": "https://house.mo.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://house.mo.gov/Bill.aspx?bill={fullBill}&year=2025&code=R",
+            "text": "https://house.mo.gov/Bill.aspx?bill={fullBill}&year=2025&code=R",
+            "overview": "https://house.mo.gov/Bill.aspx?bill={fullBill}&year=2025&code=R",
+            "search": "https://house.mo.gov/Bill.aspx?year=2025&code=R",
+            "bills": "https://house.mo.gov/Bill.aspx?year=2025&code=R"
+          },
+          "metadata": {
+            "sessionYear": "2025",
+            "sessionCode": "R"
+          }
+        }
+      ]
+    },
+    "montana": {
+      "displayName": "Montana",
+      "type": "state",
+      "abbreviation": "MT",
+      "detectionPatterns": ["montana", "\\bmt\\b"],
+      "sources": [
+        {
+          "name": "Montana Legislature",
+          "baseUrl": "https://www.legmt.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://leg.mt.gov/bills/2025/bill-html/{fullBill}.htm",
+            "text": "https://leg.mt.gov/bills/2025/billpdf/{fullBill}.pdf",
+            "overview": "https://leg.mt.gov/bills/2025/bill-html/{fullBill}.htm",
+            "search": "https://www.legmt.gov/bills/"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "nebraska": {
+      "displayName": "Nebraska",
+      "type": "state",
+      "abbreviation": "NE",
+      "detectionPatterns": ["nebraska", "\\bne\\b"],
+      "sources": [
+        {
+          "name": "Nebraska Unicameral Legislature",
+          "baseUrl": "https://nebraskalegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://nebraskalegislature.gov/bills/view_bill.php?Bill={fullBill}&SessionDay=2025",
+            "text": "https://nebraskalegislature.gov/bills/view_bill.php?Bill={fullBill}&SessionDay=2025",
+            "overview": "https://nebraskalegislature.gov/bills/view_bill.php?Bill={fullBill}&SessionDay=2025",
+            "search": "https://nebraskalegislature.gov/bills/search_by_number.php?SessionDay=2025",
+            "bills": "https://nebraskalegislature.gov/bills/"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "nevada": {
+      "displayName": "Nevada",
+      "type": "state",
+      "abbreviation": "NV",
+      "detectionPatterns": ["nevada", "\\bnv\\b"],
+      "sources": [
+        {
+          "name": "Nevada Legislature (NELIS)",
+          "baseUrl": "https://www.leg.state.nv.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/{fullBill}",
+            "text": "https://www.leg.state.nv.us/Session/83rd2025/Bills/{billType}/{fullBill}.pdf",
+            "overview": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/{fullBill}",
+            "search": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bills/List",
+            "bills": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bills/List"
+          },
+          "metadata": {
+            "legislature": "83rd",
+            "years": "2025",
+            "session": "2025"
+          }
+        }
+      ]
+    },
+    "new_hampshire": {
+      "displayName": "New Hampshire",
+      "type": "state",
+      "abbreviation": "NH",
+      "detectionPatterns": [
+        "new hampshire",
+        "\\bnh\\b"
+      ],
+      "sources": [
+        {
+          "name": "New Hampshire General Court",
+          "baseUrl": "https://gc.nh.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://gc.nh.gov/bill_status/legacy/bs2025/bill_docket.aspx?billnumber={fullBill}&sy=2025",
+            "text": "https://gc.nh.gov/bill_status/legacy/bs2025/bill_docket.aspx?billnumber={fullBill}&sy=2025",
+            "overview": "https://gc.nh.gov/bill_status/legacy/bs2025/bill_docket.aspx?billnumber={fullBill}&sy=2025",
+            "search": "https://gc.nh.gov/bill_status/",
+            "bills": "https://gc.nh.gov/bill_status/"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "new_jersey": {
+      "displayName": "New Jersey",
+      "type": "state",
+      "abbreviation": "NJ",
+      "detectionPatterns": [
+        "new jersey",
+        "\\bnj\\b"
+      ],
+      "sources": [
+        {
+          "name": "New Jersey Legislature",
+          "baseUrl": "https://www.njleg.state.nj.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.njleg.state.nj.us/bill-search?keyword={fullBill}",
+            "text": "https://www.njleg.state.nj.us/bill-search?keyword={fullBill}",
+            "overview": "https://www.njleg.state.nj.us/bill-search?keyword={fullBill}",
+            "search": "https://www.njleg.state.nj.us/bill-search",
+            "bills": "https://www.njleg.state.nj.us/bill-search"
+          },
+          "metadata": {
+            "years": "2024-2025"
+          }
+        }
+      ]
+    },
+    "new_mexico": {
+      "displayName": "New Mexico",
+      "type": "state",
+      "abbreviation": "NM",
+      "detectionPatterns": [
+        "new mexico",
+        "\\bnm\\b"
+      ],
+      "sources": [
+        {
+          "name": "New Mexico Legislature",
+          "baseUrl": "https://www.nmlegis.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.nmlegis.gov/Legislation/Legislation?Chamber={chamber}&LegType=B&LegNo={billNumber}&year=25",
+            "text": "https://www.nmlegis.gov/Legislation/Legislation?Chamber={chamber}&LegType=B&LegNo={billNumber}&year=25",
+            "overview": "https://www.nmlegis.gov/Legislation/Legislation?Chamber={chamber}&LegType=B&LegNo={billNumber}&year=25",
+            "search": "https://www.nmlegis.gov/Legislation/Bill_Finder",
+            "bills": "https://www.nmlegis.gov/Legislation/Bill_Finder"
+          },
+          "metadata": {
+            "session": "2025 Regular",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "new_york": {
+      "displayName": "New York",
+      "type": "state",
+      "abbreviation": "NY",
+      "detectionPatterns": ["new york", "\\bny\\b"],
+      "sources": [
+        {
+          "name": "New York State Senate",
+          "baseUrl": "https://www.nysenate.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.nysenate.gov/legislation/bills/2025/{billType}{billNumber}",
+            "text": "https://www.nysenate.gov/legislation/bills/2025/{billType}{billNumber}/amendment/original",
+            "overview": "https://www.nysenate.gov/legislation/bills/2025/{billType}{billNumber}"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "north_carolina": {
+      "displayName": "North Carolina",
+      "type": "state",
+      "abbreviation": "NC", 
+      "detectionPatterns": [
+        "north carolina",
+        "\\bnc\\b"
+      ],
+      "sources": [
+        {
+          "name": "North Carolina General Assembly",
+          "baseUrl": "https://www.ncleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.ncleg.gov/BillLookup/2025/{billType}{billNumber}",
+            "text": "https://www.ncleg.gov/Sessions/2025/Bills/{billType}/{billType}{billNumber}.html",
+            "direct": "https://www.ncleg.gov/Sessions/2025/Bills/{billType}/{billType}{billNumber}.pdf",
+            "overview": "https://www.ncleg.gov/BillLookup/2025/{billType}{billNumber}"
+          },
+          "metadata": {
+            "session": "2025",
+            "sessionYear": "2025"
+          }
+        }
+      ]
+    },
+    "north_dakota": {
+      "displayName": "North Dakota",
+      "type": "state",
+      "abbreviation": "ND",
+      "detectionPatterns": [
+        "north dakota",
+        "\\bnd\\b"
+      ],
+      "sources": [
+        {
+          "name": "North Dakota Legislative Assembly",
+          "baseUrl": "https://ndlegis.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://ndlegis.gov/search/?keys={fullBill}",
+            "text": "https://ndlegis.gov/search/?keys={fullBill}",
+            "overview": "https://ndlegis.gov/search/?keys={fullBill}",
+            "search": "https://ndlegis.gov/search/?keys={query}",
+            "bills": "https://ndlegis.gov/assembly"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "ohio": {
+      "displayName": "Ohio",
+      "type": "state",
+      "abbreviation": "OH",
+      "detectionPatterns": ["ohio", "\\boh\\b"],
+      "sources": [
+        {
+          "name": "Ohio Legislature",
+          "baseUrl": "https://www.legislature.ohio.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legislature.ohio.gov/legislation/136/{fullBill}",
+            "text": "https://www.legislature.ohio.gov/legislation/136/{fullBill}",
+            "overview": "https://www.legislature.ohio.gov/legislation/136/{fullBill}",
+            "search": "https://www.legislature.ohio.gov/legislation/search?searchText={query}&generalAssembly=136",
+            "bills": "https://www.legislature.ohio.gov/legislation/136"
+          },
+          "metadata": {
+            "generalAssembly": "136",
+            "years": "2025-2026"
+          }
+        }
+      ]
+    },
+    "oklahoma": {
+      "displayName": "Oklahoma",
+      "type": "state",
+      "abbreviation": "OK",
+      "detectionPatterns": ["oklahoma", "\\bok\\b"],
+      "sources": [
+        {
+          "name": "Oklahoma Legislature",
+          "baseUrl": "https://www.oklegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.oklegislature.gov/BillInfo.aspx?Bill={fullBill}",
+            "text": "https://www.oklegislature.gov/BillInfo.aspx?Bill={fullBill}",
+            "overview": "https://www.oklegislature.gov/BillInfo.aspx?Bill={fullBill}",
+            "search": "https://www.oklegislature.gov/BasicSearchForm.aspx",
+            "bills": "https://www.oklegislature.gov/BasicSearchForm.aspx"
+          },
+          "metadata": {
+            "session": "2025 Regular",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "oregon": {
+      "displayName": "Oregon",
+      "type": "state",
+      "abbreviation": "OR",
+      "detectionPatterns": [
+        "oregon",
+        "\\bor\\b"
+      ],
+      "sources": [
+        {
+          "name": "Oregon Legislative Information System",
+          "baseUrl": "https://olis.oregonlegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/{billType}{billNumber}",
+            "search": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Search",
+            "overview": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/{billType}{billNumber}",
+            "urlBuilder": {
+              "prompt": "Create the URL for the Oregon bill's overview page. The path should be '/liz/{session}/Measures/Overview/{billType}{billNumber}' where session is from metadata (e.g., '2025R1' for regular session, '2025S1' for special session), billType is the bill type (SB, HB), and billNumber is the bill number. Return candidate URLs with variations like different session types (2025R1, 2025S1) in case of session uncertainty. This is an example of a valid URL for the 2025 regular session: https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB42",
+              "model": "claude-3-haiku"
+            }
+          },
+          "metadata": {
+            "session": "2025R1",
+            "sessionYear": "2025",
+            "sessionType": "regular"
+          }
+        }
+      ]
+    },
+    "pennsylvania": {
+      "displayName": "Pennsylvania",
+      "type": "state",
+      "abbreviation": "PA",
+      "detectionPatterns": ["pennsylvania", "\\bpa\\b"],
+      "sources": [
+        {
+          "name": "Pennsylvania General Assembly",
+          "baseUrl": "https://www.legis.state.pa.us",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.legis.state.pa.us/cfdocs/billinfo/billinfo.cfm?syear=2025&sind=0&body={billType}&type=B&bn={billNumber}",
+            "text": "https://www.legis.state.pa.us/cfdocs/billinfo/bill_text.cfm?syear=2025&sind=0&body={billType}&type=B&bn={billNumber}",
+            "overview": "https://www.legis.state.pa.us/cfdocs/billinfo/billinfo.cfm?syear=2025&sind=0&body={billType}&type=B&bn={billNumber}"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    "rhode_island": {
+      "displayName": "Rhode Island",
+      "type": "state",
+      "abbreviation": "RI",
+      "detectionPatterns": ["rhode island", "\\bri\\b"],
+      "sources": [
+        {
+          "name": "Rhode Island General Assembly - Bill Text",
+          "baseUrl": "https://webserver.rilegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "text": "https://webserver.rilegislature.gov/BillText/BillText25/HouseText25/{fullBill}.pdf",
+            "bill": "https://webserver.rilegislature.gov/BillText/BillText25/HouseText25/{fullBill}.pdf",
+            "overview": "https://webserver.rilegislature.gov/BillText/BillText25/HouseText25/{fullBill}.pdf"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025",
+            "note": "Senate bills use SenateText25 with S#### filenames"
+          }
+        }
+      ]
+    },
+    "south_carolina": {
+      "displayName": "South Carolina",
+      "type": "state",
+      "abbreviation": "SC",
+      "detectionPatterns": ["south carolina", "\\bsc\\b"],
+      "sources": [
+        {
+          "name": "South Carolina General Assembly",
+          "baseUrl": "https://www.scstatehouse.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.scstatehouse.gov/billsearch.php?billnumbers={fullBill}&session={session}",
+            "text": "https://www.scstatehouse.gov/billsearch.php?billnumbers={fullBill}&session={session}",
+            "overview": "https://www.scstatehouse.gov/billsearch.php?billnumbers={fullBill}&session={session}",
+            "search": "https://www.scstatehouse.gov/billsearch.php",
+            "bills": "https://www.scstatehouse.gov/billsearch.php"
+          },
+          "metadata": {
+            "session": "126",
+            "years": "2025-2026"
+          }
+        }
+      ]
+    },
+    "south_dakota": {
+      "displayName": "South Dakota",
+      "type": "state",
+      "abbreviation": "SD",
+      "detectionPatterns": ["south dakota", "\\bsd\\b"],
+      "sources": [
+        {
+          "name": "South Dakota Legislature",
+          "baseUrl": "https://sdlegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://sdlegislature.gov/Session/Bill/2025/{billNumber}",
+            "text": "https://sdlegislature.gov/Session/Bill/2025/{billNumber}",
+            "overview": "https://sdlegislature.gov/Session/Bill/2025/{billNumber}",
+            "search": "https://sdlegislature.gov/Session/Bills/2025",
+            "bills": "https://sdlegislature.gov/Session/Bills/2025"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "tennessee": {
+      "displayName": "Tennessee",
+      "type": "state",
+      "abbreviation": "TN",
+      "detectionPatterns": ["tennessee", "\\btn\\b"],
+      "sources": [
+        {
+          "name": "Tennessee General Assembly",
+          "baseUrl": "https://wapp.capitol.tn.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://wapp.capitol.tn.gov/apps/BillInfo/default.aspx?BillNumber={fullBill}&ga=114",
+            "text": "https://wapp.capitol.tn.gov/apps/BillInfo/default.aspx?BillNumber={fullBill}&ga=114",
+            "overview": "https://wapp.capitol.tn.gov/apps/BillInfo/default.aspx?BillNumber={fullBill}&ga=114",
+            "search": "https://wapp.capitol.tn.gov/apps/billsearch/BillSearch.aspx",
+            "bills": "https://wapp.capitol.tn.gov/apps/billsearch/BillSearch.aspx"
+          },
+          "metadata": {
+            "generalAssembly": "114",
+            "years": "2025-2026"
+          }
+        }
+      ]
+    },
+    "utah": {
+      "displayName": "Utah",
+      "type": "state",
+      "abbreviation": "UT",
+      "detectionPatterns": ["utah", "\\but\\b"],
+      "sources": [
+        {
+          "name": "Utah State Legislature",
+          "baseUrl": "https://le.utah.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://le.utah.gov/~2025/bills/static/{fullBill}.html",
+            "text": "https://le.utah.gov/~2025/bills/static/{fullBill}.html",
+            "overview": "https://le.utah.gov/~2025/bills/static/{fullBill}.html",
+            "search": "https://le.utah.gov/Documents/bills.htm"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "vermont": {
+      "displayName": "Vermont",
+      "type": "state",
+      "abbreviation": "VT",
+      "detectionPatterns": ["vermont", "\\bvt\\b"],
+      "sources": [
+        {
+          "name": "Vermont General Assembly",
+          "baseUrl": "https://legislature.vermont.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://legislature.vermont.gov/bill/status/2026/{fullBill}",
+            "text": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/{billType}-{billNumber}/{billType}-{billNumber}%20As%20Introduced.pdf",
+            "overview": "https://legislature.vermont.gov/bill/status/2026/{fullBill}",
+            "search": "https://legislature.vermont.gov/bill/search/2026"
+          },
+          "metadata": {
+            "biennium": "2025-2026",
+            "yearCode": "2026"
+          }
+        }
+      ]
+    },
+    "texas": {
+      "displayName": "Texas",
+      "type": "state",
+      "abbreviation": "TX",
+      "detectionPatterns": ["texas", "\\btx\\b"],
+      "sources": [
+        {
+          "name": "Texas Legislature Online",
+          "baseUrl": "https://capitol.texas.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill={billType}{billNumber}",
+            "text": "https://capitol.texas.gov/BillLookup/Text.aspx?LegSess=89R&Bill={billType}{billNumber}",
+            "overview": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill={billType}{billNumber}"
+          },
+          "metadata": {}
+        }
+      ]
+    }
+    ,
+    "virginia": {
+      "displayName": "Virginia",
+      "type": "state",
+      "abbreviation": "VA",
+      "detectionPatterns": ["virginia", "\\bva\\b"],
+      "sources": [
+        {
+          "name": "Virginia LIS (Legacy)",
+          "baseUrl": "https://lis.virginia.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://lis.virginia.gov/cgi-bin/legp604.exe?251+sum+{fullBill}",
+            "text": "https://lis.virginia.gov/cgi-bin/legp604.exe?251+ful+{fullBill}",
+            "overview": "https://lis.virginia.gov/cgi-bin/legp604.exe?251+sum+{fullBill}",
+            "search": "https://lis.virginia.gov/lis.htm"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025",
+            "code": "251"
+          }
+        }
+      ]
+    },
+    "washington": {
+      "displayName": "Washington",
+      "type": "state",
+      "abbreviation": "WA",
+      "detectionPatterns": ["washington", "\\bwa\\b"],
+      "sources": [
+        {
+          "name": "Washington State Legislature",
+          "baseUrl": "https://app.leg.wa.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://app.leg.wa.gov/billsummary?BillNumber={billNumber}&Year=2025",
+            "text": "https://app.leg.wa.gov/billsummary?BillNumber={billNumber}&Year=2025",
+            "overview": "https://app.leg.wa.gov/billsummary?BillNumber={billNumber}&Year=2025",
+            "search": "https://app.leg.wa.gov/billsummary?Year=2025"
+          },
+          "metadata": {
+            "biennium": "2025-26",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "west_virginia": {
+      "displayName": "West Virginia",
+      "type": "state",
+      "abbreviation": "WV",
+      "detectionPatterns": ["west virginia", "\\bwv\\b"],
+      "sources": [
+        {
+          "name": "West Virginia Legislature",
+          "baseUrl": "https://www.wvlegislature.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://www.wvlegislature.gov/Bill_Status/bill_status.cfm?input={fullBill}&year=2025&sessiontype=RS",
+            "text": "https://www.wvlegislature.gov/Bill_Status/bill_status.cfm?input={fullBill}&year=2025&sessiontype=RS",
+            "overview": "https://www.wvlegislature.gov/Bill_Status/bill_status.cfm?input={fullBill}&year=2025&sessiontype=RS",
+            "search": "https://www.wvlegislature.gov/Bill_Status/bills_all_bills.cfm?year=2025&sessiontype=RS&btype=bill",
+            "bills": "https://www.wvlegislature.gov/Bill_Status/bills_all_bills.cfm?year=2025&sessiontype=RS&btype=bill"
+          },
+          "metadata": {
+            "session": "2025 Regular",
+            "year": "2025"
+          }
+        }
+      ]
+    }
+    ,
+    "wisconsin": {
+      "displayName": "Wisconsin",
+      "type": "state",
+      "abbreviation": "WI",
+      "detectionPatterns": ["wisconsin", "\\bwi\\b"],
+      "sources": [
+        {
+          "name": "Wisconsin Legislature (Docs)",
+          "baseUrl": "https://docs.legis.wisconsin.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://docs.legis.wisconsin.gov/2025/proposals/{fullBill}",
+            "text": "https://docs.legis.wisconsin.gov/2025/related/proposals/{fullBill}",
+            "overview": "https://docs.legis.wisconsin.gov/2025/related/proposals/{fullBill}",
+            "search": "https://docs.legis.wisconsin.gov/search?q={fullBill}"
+          },
+          "metadata": {
+            "biennium": "2025-2026",
+            "year": "2025"
+          }
+        }
+      ]
+    },
+    "wyoming": {
+      "displayName": "Wyoming",
+      "type": "state",
+      "abbreviation": "WY",
+      "detectionPatterns": ["wyoming", "\\bwy\\b"],
+      "sources": [
+        {
+          "name": "Wyoming Legislature",
+          "baseUrl": "https://wyoleg.gov",
+          "type": "Official",
+          "reliabilityScore": 1.0,
+          "priority": 1,
+          "urlPatterns": {
+            "bill": "https://wyoleg.gov/Legislation/2025/{fullBill}",
+            "text": "https://wyoleg.gov/Legislation/2025/{fullBill}",
+            "overview": "https://wyoleg.gov/Legislation/2025/{fullBill}",
+            "search": "https://wyoleg.gov/Legislation/2025"
+          },
+          "metadata": {
+            "session": "2025",
+            "year": "2025"
+          }
+        }
+      ]
+    }
+  },
+  "schema": {
+    "version": "1.0",
+    "description": "Legislative jurisdiction configuration for SimpleSKResearcher",
+    "lastUpdated": "2025-09-04",
+    "supportedVariables": [
+      "{query}",
+      "{billType}",
+      "{billNumber}",
+      "{fullBill}",
+      "{session}",
+      "{sessionYear}",
+      "{sessionCode}",
+      "{chamber}"
+    ]
+  }
+}

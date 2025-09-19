@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Refines a legislative search query to improve search results.",
+  "completion": {
+    "max_tokens": 8000,
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "input_variables": [
+    {
+      "name": "input",
+      "description": "The original, failed search query.",
+      "required": true
+    },
+    {
+      "name": "today",
+      "description": "The current date in mm-dd-yyyy format",
+      "required": true
+    }
+  ]
+}

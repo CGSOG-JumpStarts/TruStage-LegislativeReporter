@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Constructs a JSON array of likely URL candidates based on natural language instructions.",
+  "completion": {
+    "max_tokens": 8000,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "input_variables": [
+    { 
+      "name": "instructions", 
+      "description": "The natural language prompt describing how to build the URL.", 
+      "required": true 
+    },
+    { 
+      "name": "jurisdiction", 
+      "description": "The bill's jurisdiction (e.g., 'California').", 
+      "required": true 
+    },
+    { 
+      "name": "billType", 
+      "description": "The type of the bill (e.g., 'AB', 'SB').", 
+      "required": true 
+    },
+    { 
+      "name": "billNumber", 
+      "description": "The number of the bill (e.g., '123').", 
+      "required": true 
+    },
+    { 
+      "name": "fullBill", 
+      "description": "The full bill identifier (e.g., 'AB123').", 
+      "required": true 
+    },
+    { 
+      "name": "metadata", 
+      "description": "The JSON string of the source's metadata object.", 
+      "required": false 
+    }
+  ]
+}

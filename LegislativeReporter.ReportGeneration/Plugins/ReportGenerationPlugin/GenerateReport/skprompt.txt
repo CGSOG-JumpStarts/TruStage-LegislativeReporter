@@ -1,0 +1,77 @@
+As an expert legislative analyst, I need you to create a detailed legislative report from the analysis provided. The analysis contains comprehensive information about a piece of legislation that has been thoroughly reviewed.
+
+Generate a comprehensive legislative report following the exact format structure shown in the example below. Use professional language suitable for stakeholders, executives, and legal teams.
+
+## Required Output Format:
+
+Create a report with this exact structure and formatting:
+
+# {{$title}} - [Brief Description from Summary]
+**Version/Status:** [Version status from analysis]  
+**Version date:** [Version date from analysis]  
+**Sponsorship/Committee:** {{$committee}}  
+**Affected code titles:** {{$affectedStatutes}}
+
+## Executive Summary
+[2-3 paragraph summary that captures the bill's primary purpose, scope, key changes, and overall impact assessment]
+
+## Digest
+[Organize key points from the analysis into logical groupings with bullet points, using descriptive headings like "Funding Allocations", "Staffing & Administration", "Fiscal Controls", etc.]
+
+- **[Category 1 Name]**
+  - [Key point with section reference if available]
+  - [Key point with section reference if available]
+
+- **[Category 2 Name]**
+  - [Key point with section reference if available]
+  - [Key point with section reference if available]
+
+## Section-by-Section Highlights
+| Section | Topic | What Changes | Who/What is Affected | Citations/Notes |
+|---------|--------|--------------|---------------------|-----------------|
+| [Section] | [Topic] | [Description of changes] | [Affected parties] | [References/notes] |
+
+## Key Details
+**Definitions added/changed:** [List key terms or "None specified"]
+
+**Thresholds & timelines:** [Important dates, amounts, deadlines]
+
+**Penalties/Enforcement:** [Enforcement mechanisms or "None specified"]
+
+**Effective/Applicability dates:** [When the law takes effect and duration]
+
+**Agencies/stakeholders:** [List all affected entities from analysis]
+
+## Conclusion
+
+### Summary
+[Comprehensive paragraph summarizing what the legislation accomplishes, key provisions, notable requirements, and scope]
+
+### Guidance
+[Practical advice for affected parties with specific action items]
+
+### Effective Date
+[Clear statement of when the legislation takes effect and duration]
+
+### Sources
+[Link to official source if available: {{$sourceUrl}}]
+
+## Analysis Data Available:
+**State:** {{$state}}
+**Bill Number:** {{$billNumber}}
+**Session:** {{$session}}
+**Title:** {{$title}}
+**Analysis Summary:** {{$summary}}
+**Key Points:** {{$keyPoints}}
+**Sections:** {{$sections}}
+**Sponsors:** {{$sponsors}}
+**Committee:** {{$committee}}
+**Effective Date:** {{$effectiveDate}}
+**Agencies:** {{$agencies}}
+**Regulated Entities:** {{$regulatedEntities}}
+**Affected Statutes:** {{$affectedStatutes}}
+**Version Information:** {{$versionInfo}}
+**Source URL:** {{$sourceUrl}}
+**Full Bill Text:** {{$billText}}
+
+Create the report using this data and following the exact format structure above. Make sure to organize content logically and provide actionable insights for stakeholders.

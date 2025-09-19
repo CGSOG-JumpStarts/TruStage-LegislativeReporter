@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "type": "completion",
+  "description": "Analyzes a list of verified search results to find the single latest version of a legislative bill.",
+  "completion": {
+    "max_tokens": 8000,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "input_variables": [
+    {
+      "name": "input",
+      "description": "A JSON array of verified search result objects.",
+      "required": true
+    }
+  ]
+}

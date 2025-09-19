@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "description": "Generate a comprehensive legislative report from analysis data",
+  "execution_settings": {
+    "default": {
+      "max_tokens_to_sample": 8000,
+      "temperature": 0.2,
+      "top_p": 0.9
+    }
+  },
+  "input_variables": [
+    {
+      "name": "state",
+      "description": "The state where the legislation originates",
+      "required": true
+    },
+    {
+      "name": "billNumber", 
+      "description": "The bill number",
+      "required": true
+    },
+    {
+      "name": "session",
+      "description": "The legislative session",
+      "required": true
+    },
+    {
+      "name": "title",
+      "description": "The title of the legislation",
+      "required": true
+    },
+    {
+      "name": "BillText",
+      "description": "Full text of the legislation",
+      "required": true
+    },
+    {
+      "name": "summary",
+      "description": "One-line summary from analysis",
+      "required": true
+    },
+    {
+      "name": "keyPoints",
+      "description": "Key points from analysis",
+      "required": true
+    },
+    {
+      "name": "sections",
+      "description": "Section information from analysis",
+      "required": false
+    },
+    {
+      "name": "sponsors",
+      "description": "Bill sponsors",
+      "required": false
+    },
+    {
+      "name": "committee",
+      "description": "Originating committee",
+      "required": false
+    },
+    {
+      "name": "effectiveDate",
+      "description": "When the legislation takes effect",
+      "required": false
+    },
+    {
+      "name": "agencies",
+      "description": "Agencies involved",
+      "required": false
+    },
+    {
+      "name": "regulatedEntities",
+      "description": "Entities affected by the legislation",
+      "required": false
+    },
+    {
+      "name": "affectedStatutes",
+      "description": "Legal statutes being modified",
+      "required": false
+    },
+    {
+      "name": "versionInfo",
+      "description": "Bill version and status information",
+      "required": false
+    },
+    {
+      "name": "sourceUrl",
+      "description": "Source URL for the legislation",
+      "required": false
+    },
+    {
+      "name": "currentDate",
+      "description": "Current date for the report",
+      "required": true
+    }
+  ]
+}

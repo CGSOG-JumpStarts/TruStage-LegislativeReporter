@@ -1,0 +1,16 @@
+Your task is to construct a JSON array of likely URL candidates for a bill, based on a set of instructions. Order the URLs from most likely to least likely.
+
+Instructions:
+{{$instructions}}
+
+---
+Use the following data to construct the URLs:
+- Jurisdiction: {{$jurisdiction}}
+- Bill Type: {{$billType}}
+- Bill Number: {{$billNumber}}
+- Full Bill ID: {{$fullBill}}
+- Metadata: {{$metadata}}
+---
+
+Return only a single, well-formed JSON array of strings, where each string is a complete URL. For example:
+["https://example.com/bill/path1", "https://example.com/bill/path2"]
